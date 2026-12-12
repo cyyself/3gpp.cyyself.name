@@ -42,9 +42,9 @@ Whenever a later page writes a file, it starts with `. /etc/carrier-lab.env`, so
 ## Install easyims
 
 ```sh
-ARCH=$(uname -m | sed 's/aarch64/arm64/')
+ARCH=$(uname -m)
 cd /tmp
-curl -fsSLO https://github.com/cyyself/easyims/releases/download/v0.1.0/easyims-linux-$ARCH.tar.gz
+curl -fsSLO https://github.com/cyyself/easyims/releases/download/v0.1.2/easyims-linux-$ARCH.tar.gz
 tar -xzf easyims-linux-$ARCH.tar.gz
 install -m 755 easyims-linux-$ARCH/easyims /usr/local/bin/easyims
 ```
