@@ -9,7 +9,7 @@ It's built around four open-source projects:
 | Project | What it is | Used in |
 |---|---|---|
 | [easyims](https://github.com/cyyself/easyims) | An IMS, ePDG, SMSC and SIM login server in one program | Parts 1, 2 and 3 |
-| [baicells-toolkit](https://github.com/cyyself/baicells-toolkit) | Tools for managing second-hand Baicells base stations | Part 3 |
+| [easyepdg-dns](https://github.com/cyyself/easyepdg-dns) | A DNS server that points phones at your ePDG, with the address in its own IPv6 address; free to use at [easyepdg-dns.cyyself.name](https://easyepdg-dns.cyyself.name/) | Part 1 |
 | [esp32-euicc](https://github.com/cyyself/esp32-euicc) | An eSIM chip (eUICC) running on an ESP32 | Part 4 |
 | [freersp](https://github.com/cyyself/freersp) | A small SM-DP+, the server that eSIMs download profiles from | Part 4 |
 
