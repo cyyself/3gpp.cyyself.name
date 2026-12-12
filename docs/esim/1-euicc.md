@@ -62,7 +62,7 @@ It prints the EID.
 
 ## Or from a phone, over Bluetooth
 
-The board advertises itself as `BLE-eSIM-ESP32-…`. [NekokoLPA2](https://github.com/iebb/NekokoLPA2), on Android or iPhone, finds it and manages its profiles like an eSIM card. `ble` on the console shows the password.
+The board advertises itself as `BLE-eSIM-ESP32-…`. [NekokoLPA2](https://github.com/iebb/NekokoLPA2), on Android ([Google Play](https://play.google.com/store/apps/details?id=ee.nekoko.nlpa)) or iPhone ([App Store](https://apps.apple.com/app/nekokolpa-2/id6757540723)), finds it and manages its profiles like an eSIM card. `ble` on the console shows the password.
 
 ## Wire it to a phone
 
