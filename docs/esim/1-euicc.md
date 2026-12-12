@@ -68,6 +68,11 @@ The board advertises itself as `BLE-eSIM-ESP32-…`. [NekokoLPA2](https://github
 
 The ESP32 **is** the SIM: the phone talks to it over the SIM contacts, as to a plastic card. You can [download a profile](2-profile.md) over USB or Bluetooth first, before you solder anything.
 
+<figure markdown>
+![An ESP32-S3 board wired to a SIM adapter, with NekokoLPA2 on an iPhone managing it over Bluetooth](img/esp32-euicc-nekokolpa2.jpg){ width="600" }
+<figcaption>An ESP32-S3 wired to a SIM adapter, whose SIM-shaped end goes in the phone's tray. NekokoLPA2 on the phone manages its profiles over Bluetooth. Photo from <a href="https://github.com/cyyself/esp32-euicc">esp32-euicc</a>.</figcaption>
+</figure>
+
 !!! danger "3.3 V only"
     The ESP32's pins take 3.3 V at most. Never connect it to a 5 V reader, and never power the ESP32 from the SIM's VCC.
 

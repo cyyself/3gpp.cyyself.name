@@ -2,6 +2,11 @@
 
 In [Part 1](../vowifi/1-esim.md), a commercial provider put your SIM's values on your phone's eSIM. Part 4 shows what happens in that step, and how to build both sides yourself: an **[eUICC](../wiki/glossary.md#euicc)**, the chip that holds eSIMs, on an ESP32 board; and an **[SM-DP+](../wiki/glossary.md#sm-dp)**, the server phones download eSIMs from.
 
+<figure markdown>
+![An ESP32-S3 board wired to a SIM adapter, with NekokoLPA2 on an iPhone managing it over Bluetooth](img/esp32-euicc-nekokolpa2.jpg){ width="520" }
+<figcaption>An ESP32-S3 wired to a SIM adapter: an eSIM chip you build yourself, managed from a phone over Bluetooth.</figcaption>
+</figure>
+
 ## How a phone downloads an eSIM
 
 This is **Remote SIM Provisioning** ([RSP](../wiki/glossary.md#rsp)), set out by the GSMA in [SGP.22](https://www.gsma.com/esim/wp-content/uploads/2023/12/SGP.22-v3.1.pdf). The Wiki shows [every download step, and how push works](../wiki/esim/download.md); in short:

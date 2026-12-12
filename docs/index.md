@@ -50,6 +50,11 @@ In [Part 3](lte/index.md), you'll run your own LTE base station, a Baicells pBS4
 
 In [Part 4](esim/index.md), you'll build an [eUICC](wiki/glossary.md#euicc), the chip that holds eSIMs, from an ESP32 board. Then you'll download your lab SIM onto it from an [SM-DP+](wiki/glossary.md#sm-dp), an eSIM server you can run yourself.
 
+<figure markdown>
+![An ESP32-S3 board wired to a SIM adapter, with NekokoLPA2 on an iPhone managing it over Bluetooth](esim/img/esp32-euicc-nekokolpa2.jpg){ width="420" }
+<figcaption>An ESP32-S3 wired to a SIM adapter: an eSIM chip you build yourself, managed from a phone over Bluetooth.</figcaption>
+</figure>
+
 ## Wiki
 
 The Wiki explains how it all works, without the setup steps:

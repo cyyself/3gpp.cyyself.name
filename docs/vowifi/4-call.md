@@ -124,6 +124,25 @@ Then make an eSIM from the values, as in [chapter 1](1-esim.md). easyims notices
 
 To cut off a SIM, with Open5GS first find its IMSI with `o5gs-sub list` and run `o5gs-sub del IMSI`. Then remove it from easyims: `easyims -c /etc/easyims/easyims.toml sim remove 1003`.
 
+## Or a phone on your computer
+
+No second phone? **easyims-phone** is a Wi-Fi Calling phone for your computer: it opens the same IPsec tunnel to easyims as a real phone, with a SIM made in software, and makes and takes calls and texts in your browser. It works on any computer that can reach the server.
+
+1. Make a SIM for it, as in [Add another phone](#add-another-phone), for example `1003`. It needs no eSIM.
+2. Get easyims-phone from easyims's [releases](https://github.com/cyyself/easyims/releases/tag/v0.1.0): `easyims-phone-macos-universal.tar.gz` for macOS, or `easyims-phone-windows-x86_64.zip` for Windows. On Linux, it's already in the archive from [chapter 0](0-core.md#install-easyims), beside `easyims`.
+3. Run `easyims-phone`. It opens a page in your browser.
+4. In **Settings**, enter the SIM's IMSI, Ki and OPc, from `easyims -c /etc/easyims/easyims.toml sim show 1003`, and the server's address, such as `192.168.1.10`, as the **ePDG**. With the address set, it needs no DNS setting.
+
+Then call `1001` from its keypad, or send it a text. The browser asks for the microphone at the first call.
+
+<p>
+<img src="../img/phone-keypad.webp" alt="easyims-phone: the keypad" width="32%">
+<img src="../img/phone-messages.webp" alt="easyims-phone: messages" width="32%">
+<img src="../img/phone-call.webp" alt="easyims-phone: in a call, with mute and keypad" width="32%">
+</p>
+
+It keeps running when you close the page, and it also works from the command line: `easyims-phone call 1001`, `easyims-phone text …`, `easyims-phone hangup`, `easyims-phone quit`. Several phones at once, video calls and more are in its [guide](https://github.com/cyyself/easyims/blob/master/docs/phone.md).
+
 ## What it can't do yet
 
 - **Real phone numbers:** the network isn't connected to the outside world, so there are **no emergency calls**.
