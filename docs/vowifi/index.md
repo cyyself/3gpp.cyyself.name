@@ -46,7 +46,7 @@ sequenceDiagram
 
 ## Two layers of IPsec
 
-**[IPsec](../wiki/glossary.md#ipsec)** encrypts IP packets between two machines, and detects any that were changed on the way. The two sides agree on its keys first; for the tunnel, they do that with **[IKEv2](../wiki/glossary.md#ikev2)** (Internet Key Exchange). The phone wraps its call signaling in IPsec twice:
+**[IPsec](../wiki/glossary.md#ipsec)** encrypts IP packets between two machines, and detects any that were changed on the way. The two sides agree on its keys first; for the tunnel, they do that with **[IKEv2](../wiki/glossary.md#ikev2)** (Internet Key Exchange). In this lab, the phone wraps its call signaling in IPsec twice: once in the tunnel to the ePDG, and again inside it, to the P-CSCF.
 
 <figure>
 <svg viewBox="0 0 640 250" width="640" role="img" aria-label="Two layers of IPsec: the outer tunnel to the ePDG holds everything; inside it, a second IPsec layer to the P-CSCF holds the SIP signaling; the voice travels in the outer tunnel only." style="max-width:100%;height:auto;font-family:inherit">
@@ -67,10 +67,17 @@ sequenceDiagram
 | | Outer layer | Inner layer |
 |---|---|---|
 | Between | Phone and **ePDG** | Phone and **P-CSCF**, the IMS's front door |
-| Protects | Everything, across untrusted Wi-Fi | SIP signaling only |
+| Protects | Everything, across untrusted Wi-Fi | SIP signaling only: always checks it, may also encrypt it |
 | Keys come from | IKEv2, with the SIM check carried in **[EAP-AKA](../wiki/glossary.md#eap-aka)** | The SIM check during IMS registration, carried in SIP |
 
 Both are the [same SIM check](../wiki/sim/index.md), using the [Ki](../wiki/glossary.md#ki) and [OPc](../wiki/glossary.md#opc) on the eSIM and in your database.
+
+**Why two?** They protect different stretches, and come from different parts of the standards:
+
+- **The tunnel** is for getting into the carrier's network. It protects the part the carrier doesn't control, someone's Wi-Fi and the internet, and ends at the ePDG.
+- **The inner IPsec** is the IMS's own, the same on LTE, where there's no ePDG at all. The IMS can't know or trust how the phone reached it, so it protects SIP all the way to the P-CSCF itself. Its keys come from the IMS registration, so every SIP message on it is tied to the subscriber who registered: another device on the same network can't send SIP in someone else's name. The Wiki's [Links, encryption and roaming](../wiki/core/links.md#why-volte-has-ipsec-of-its-own) shows the rest.
+
+Over Wi-Fi, the two overlap on the first stretch. So the inner layer is agreed during registration: a phone or network can leave it out, and it may only check SIP without encrypting it.
 
 ## Ways to run it
 
