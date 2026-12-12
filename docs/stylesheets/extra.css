@@ -7,7 +7,7 @@
 .wifi-profile { max-width: 32rem; margin: 1.5em 0; }
 .wifi-profile label { display: block; margin: .8em 0; font-weight: 600; }
 .wifi-profile label.wp-check { font-weight: normal; }
-.wifi-profile input[type=text], .wifi-profile select {
+.wifi-profile input[type=text], .wifi-profile input[type=number], .wifi-profile select {
   display: block; width: 100%; margin-top: .3em; padding: .45em .6em;
   font: inherit; font-weight: normal; color: var(--md-default-fg-color);
   background: var(--md-default-bg-color);
@@ -17,3 +17,6 @@
 .wifi-profile legend { font-weight: 600; padding: 0 .3em; }
 .wifi-profile .wp-error { color: var(--md-accent-fg-color); margin-left: .8em; }
 .wifi-profile button[disabled] { opacity: .5; cursor: not-allowed; }
+
+.earfcn-calc .ec-out { margin-top: 1em; }
+.earfcn-calc .ec-out table { margin: 0; }

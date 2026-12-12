@@ -97,4 +97,110 @@ The whole cell must fit in the band: a 5 MHz cell reaches 2.5 MHz either side of
 
 With a license, use only the frequencies it allows. Inside a Faraday cage, any of these works.
 
+### Calculator
+
+Pick a band, and type the lowest frequency of your cell and its bandwidth. It works out the center and the EARFCN, from the band table in TS 36.101. For FDD bands, the frequency is the downlink's, and the uplink's follows at the band's usual spacing.
+
+<div class="wifi-profile earfcn-calc">
+  <label>Band
+    <select id="ec-band"></select>
+  </label>
+  <label>Lowest frequency of the cell, in MHz
+    <input id="ec-start" type="number" step="0.1" value="2395">
+  </label>
+  <label>Bandwidth
+    <select id="ec-bw">
+      <option value="14">1.4 MHz</option><option value="30">3 MHz</option>
+      <option value="50" selected>5 MHz</option><option value="100">10 MHz</option>
+      <option value="150">15 MHz</option><option value="200">20 MHz</option>
+    </select>
+  </label>
+  <div class="ec-out" id="ec-out" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  // band: [duplex, DL low, DL high, N_Offs-DL, UL low, UL high, N_Offs-UL], in MHz (3GPP TS 36.101, table 5.7.3-1)
+  const B = {
+    1: ["FDD", 2110, 2170, 0, 1920, 1980, 18000],
+    2: ["FDD", 1930, 1990, 600, 1850, 1910, 18600],
+    3: ["FDD", 1805, 1880, 1200, 1710, 1785, 19200],
+    4: ["FDD", 2110, 2155, 1950, 1710, 1755, 19950],
+    5: ["FDD", 869, 894, 2400, 824, 849, 20400],
+    7: ["FDD", 2620, 2690, 2750, 2500, 2570, 20750],
+    8: ["FDD", 925, 960, 3450, 880, 915, 21450],
+    11: ["FDD", 1475.9, 1495.9, 4750, 1427.9, 1447.9, 21750],
+    12: ["FDD", 729, 746, 5010, 699, 716, 23010],
+    13: ["FDD", 746, 756, 5180, 777, 787, 23180],
+    14: ["FDD", 758, 768, 5280, 788, 798, 23280],
+    17: ["FDD", 734, 746, 5730, 704, 716, 23730],
+    18: ["FDD", 860, 875, 5850, 815, 830, 23850],
+    19: ["FDD", 875, 890, 6000, 830, 845, 24000],
+    20: ["FDD", 791, 821, 6150, 832, 862, 24150],
+    21: ["FDD", 1495.9, 1510.9, 6450, 1447.9, 1462.9, 24450],
+    25: ["FDD", 1930, 1995, 8040, 1850, 1915, 26040],
+    26: ["FDD", 859, 894, 8690, 814, 849, 26690],
+    28: ["FDD", 758, 803, 9210, 703, 748, 27210],
+    29: ["SDL", 717, 728, 9660],
+    30: ["FDD", 2350, 2360, 9770, 2305, 2315, 27660],
+    32: ["SDL", 1452, 1496, 9920],
+    33: ["TDD", 1900, 1920, 36000],
+    34: ["TDD", 2010, 2025, 36200],
+    35: ["TDD", 1850, 1910, 36350],
+    36: ["TDD", 1930, 1990, 36950],
+    37: ["TDD", 1910, 1930, 37550],
+    38: ["TDD", 2570, 2620, 37750],
+    39: ["TDD", 1880, 1920, 38250],
+    40: ["TDD", 2300, 2400, 38650],
+    41: ["TDD", 2496, 2690, 39650],
+    42: ["TDD", 3400, 3600, 41590],
+    43: ["TDD", 3600, 3800, 43590],
+    44: ["TDD", 703, 803, 45590],
+    45: ["TDD", 1447, 1467, 46590],
+    46: ["TDD", 5150, 5925, 46790],
+    48: ["TDD", 3550, 3700, 55240],
+    66: ["FDD", 2110, 2200, 66436, 1710, 1780, 131972],
+    71: ["FDD", 617, 652, 68586, 663, 698, 133122],
+  };
+  const $ = (id) => document.getElementById(id);
+  const band = $("ec-band");
+  for (const n of Object.keys(B).sort((a, b) => a - b)) {
+    const [d, lo, hi] = B[n];
+    band.add(new Option(`${n}: ${lo}–${hi} MHz, ${d}`, n, n === "40", n === "40"));
+  }
+  const t = (x) => Math.round(x * 10);              // MHz -> units of 100 kHz
+  const mhz = (u) => (u / 10).toFixed(1) + " MHz";
+  function show() {
+    const b = B[band.value], bw = +$("ec-bw").value, out = $("ec-out");
+    const start = parseFloat($("ec-start").value);
+    if (isNaN(start)) { out.textContent = "Type the lowest frequency."; return; }
+    if (Math.abs(start * 10 - t(start)) > 1e-6) { out.textContent = "Use steps of 0.1 MHz."; return; }
+    const lo = t(b[1]), hi = t(b[2]), s = t(start);
+    const c = s + bw / 2;
+    if (s < lo || s + bw > hi) {
+      out.textContent = `The cell, ${mhz(s)} to ${mhz(s + bw)}, must fit in the band, ${mhz(lo)} to ${mhz(hi)}.`;
+      return;
+    }
+    const dl = b[3] + (c - lo);
+    let rows = [["Center", mhz(c)], [b[0] === "FDD" ? "Downlink EARFCN" : "EARFCN", String(dl)]];
+    if (b[0] === "FDD") {
+      const cu = c + t(b[4]) - lo;
+      if (cu - bw / 2 < t(b[4]) || cu + bw / 2 > t(b[5]))
+        rows.push(["Uplink", `none: this part of the band is downlink only (uplink ${b[4]}–${b[5]} MHz)`]);
+      else
+        rows.push(["Uplink center", mhz(cu)], ["Uplink EARFCN", String(b[6] + (cu - t(b[4])))]);
+    }
+    if (b[0] === "SDL") rows.push(["Note", "Downlink only: it can't be a cell on its own."]);
+    out.innerHTML = "<table><tbody></tbody></table>";
+    const tb = out.querySelector("tbody");
+    for (const [k, v] of rows) {
+      const tr = tb.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = v;
+    }
+  }
+  for (const id of ["ec-band", "ec-start", "ec-bw"]) $(id).addEventListener("input", show);
+  band.addEventListener("change", show);
+  show();
+})();
+</script>
+
 [Next: start the LTE core](2-core.md){ .md-button .md-button--primary }
