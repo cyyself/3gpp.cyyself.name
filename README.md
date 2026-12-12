@@ -4,6 +4,15 @@ Read it at <https://3gpp.cyyself.name/>.
 
 A hands-on guide to building your own cellular network with Open5GS and easyims: Wi-Fi Calling with eSIMs you create, Wi-Fi that phones join with their SIM, and LTE with VoLTE on a Baicells pBS4100A.
 
+It's built around four open-source projects:
+
+| Project | What it is | Used in |
+|---|---|---|
+| [easyims](https://github.com/cyyself/easyims) | An IMS, ePDG, SMSC and SIM login server in one program | Parts 1, 2 and 3 |
+| [baicells-toolkit](https://github.com/cyyself/baicells-toolkit) | Tools for managing second-hand Baicells base stations | Part 3 |
+| [esp32-euicc](https://github.com/cyyself/esp32-euicc) | An eSIM chip (eUICC) running on an ESP32 | Part 4 |
+| [freersp](https://github.com/cyyself/freersp) | A small SM-DP+, the server that eSIMs download profiles from | Part 4 |
+
 The guide is only these MkDocs pages, in `docs/`: every file a reader needs is shown in full on its page.
 
 Preview it at <http://127.0.0.1:8000>:

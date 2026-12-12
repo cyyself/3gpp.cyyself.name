@@ -12,6 +12,19 @@ flowchart LR
     P1 --> P4["Part 4: your own eSIM<br>esp32-euicc, freersp"]
 ```
 
+## The projects behind it
+
+The guide is built around four open-source projects:
+
+| Project | What it is | Used in |
+|---|---|---|
+| [easyims](https://github.com/cyyself/easyims) | An IMS, ePDG, SMSC and SIM login server in one program | Parts 1, 2 and 3 |
+| [baicells-toolkit](https://github.com/cyyself/baicells-toolkit) | Tools for managing second-hand Baicells base stations | Part 3 |
+| [esp32-euicc](https://github.com/cyyself/esp32-euicc) | An eSIM chip (eUICC) running on an ESP32 | Part 4 |
+| [freersp](https://github.com/cyyself/freersp) | A small SM-DP+, the server that eSIMs download profiles from | Part 4 |
+
+The guide's own source is at [cyyself/3gpp.cyyself.name](https://github.com/cyyself/3gpp.cyyself.name).
+
 ## Start here: how SIMs work
 
 Before building anything, see [how a network recognizes your SIM](wiki/sim/index.md). LTE, 5G and Wi-Fi Calling all rely on the same three values.
