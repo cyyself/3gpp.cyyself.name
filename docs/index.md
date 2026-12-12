@@ -68,7 +68,7 @@ The Wiki explains how it all works, without the setup steps:
 ## Before you start
 
 !!! danger "No emergency calls"
-    This network can't reach 112, 911 or any other real phone number. Never make a lab eSIM the only line on a phone someone relies on.
+    This network can't reach 112, 911 or any other real phone number.
 
 - **Stay on the test network code.** Every carrier has a three-digit country code (MCC) and a two- or three-digit network code (MNC). The guide uses **001/01** (also written `00101`), which is reserved for testing. Never use a real carrier's code.
 - **Only use SIM keys you made yourself.** Never reuse example keys from documentation, or another SIM's keys: anyone who knows a SIM's keys can pretend to be that phone, or its network.
