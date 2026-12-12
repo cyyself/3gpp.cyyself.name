@@ -7,7 +7,7 @@ This page shows how an eUICC and an SM-DP+ come to trust each other: the certifi
 Everything rests on one **certificate issuer** (CI), the root that both sides trust:
 
 ```mermaid
-flowchart TD
+flowchart LR
     CI[CI: the root] --> EUM[EUM: the chip maker]
     EUM --> EU["eUICC certificate<br>names the EID"]
     CI --> DPa["SM-DP+: DPauth<br>proves who it is"]

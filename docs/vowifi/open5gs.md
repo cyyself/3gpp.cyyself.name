@@ -30,9 +30,9 @@ flowchart TD
     E["easyims<br>127.0.0.30, and SERVER_IP for phones"]
     E -- "SWx: SIM checks" --> H["HSS<br>127.0.0.8"]
     E -- "S2b: addresses" --> S["SMF<br>127.0.0.4"]
-    E -- "S2b: packets" --> U
     E -- "Rx: calls" --> R["PCRF<br>127.0.0.9"]
     S -- "PFCP" --> U["UPF<br>127.0.0.7"]
+    E -- "S2b: packets" --> U
     S -- "Gx" --> R
     H --> D[("MongoDB or FerretDB<br>127.0.0.1:27017")]
     R --> D

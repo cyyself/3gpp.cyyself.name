@@ -22,10 +22,10 @@ Most of a SIM's storage is a small tree of files:
 
 ```mermaid
 flowchart LR
-    MF["MF<br>the root"] --> ICCID["EF.ICCID<br>the card's serial number"]
+    MF["MF<br>the root"] --> USIM["ADF.USIM<br>the USIM application"]
+    MF --> ISIM["ADF.ISIM<br>the ISIM application,<br>optional"]
+    MF --> ICCID["EF.ICCID<br>the card's serial number"]
     MF --> DIR["EF.DIR<br>the applications on the card"]
-    MF --> USIM["ADF.USIM<br>the USIM application"]
-    MF --> ISIM["ADF.ISIM<br>the ISIM application, optional"]
     USIM --> IMSI["EF.IMSI<br>the IMSI"]
     USIM --> SPN["EF.SPN<br>the carrier name shown"]
     USIM --> PLMN["EF.PLMNwAcT<br>preferred networks"]

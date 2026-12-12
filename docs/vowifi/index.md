@@ -94,19 +94,14 @@ A carrier runs the ePDG and the IMS as many separate servers. [easyims](https://
 
     ```mermaid
     flowchart TD
-        P[Phone] -- "Wi-Fi: IPsec tunnel" --> E
-        subgraph easyims
-            E[ePDG]
-            I[IMS]
-        end
+        P[Phone] -- "IPsec tunnel, over Wi-Fi" --> E["easyims<br>the ePDG"]
         E -- "SIM check" --> H[HSS]
         E -- "address" --> S[SMF]
-        E -- "packets" --> U[UPF]
-        U -- "ims network" --> I
+        E -- "the phone's packets" --> U[UPF]
+        H --> M[("MongoDB<br>IMSI, Ki, OPc")]
+        S -. "controls" .-> U
+        U -- "ims network" --> I["easyims<br>the IMS"]
         I -- "calls" --> PC[PCRF]
-        S -- "rules" --- PC
-        H --> M[(MongoDB<br>IMSI, Ki, OPc)]
-        S --> U
     ```
 
     [Open5GS](https://open5gs.org/), a core network for LTE and 5G, keeps the SIMs. easyims gets every SIM check from its [HSS](../wiki/glossary.md#hss), and every phone's address from its [SMF](../wiki/glossary.md#smf), as a carrier's ePDG would:
@@ -139,19 +134,16 @@ A carrier runs the ePDG and the IMS as many separate servers. [easyims](https://
 
     ```mermaid
     flowchart TD
-        P[Phone] -- "Wi-Fi: IPsec tunnel" --> SW["strongSwan<br>the ePDG, in its own<br>network namespace"]
-        SW -- "RADIUS: EAP-AKA" --> R
-        subgraph easyims
-            R[RADIUS server]
-            I[IMS]
-        end
-        R -- "SWx: SIM check" --> H[HSS]
-        R -- "S2b: an address" --> S[SMF]
-        SW -- "the phone's packets,<br>through easyims, over S2b" --> U[UPF]
-        U -- "ims network" --> I
+        P[Phone] -- "IPsec tunnel, over Wi-Fi" --> SW["strongSwan<br>the ePDG, in its own<br>network namespace"]
+        SW -- "RADIUS: SIM check" --> X["easyims"]
+        SW -- "the phone's packets" --> X
+        X -- "SWx: SIM check" --> H[HSS]
+        X -- "S2b: address" --> S[SMF]
+        X -- "S2b: packets" --> U[UPF]
+        H --> M[("MongoDB<br>IMSI, Ki, OPc")]
+        S -. "controls" .-> U
+        U -- "ims network" --> I["easyims<br>the IMS"]
         I -- "Rx: calls" --> PC[PCRF]
-        S -- "Gx" --- PC
-        S --> U
     ```
 
     As above, but easyims gets each SIM check from the HSS and each address from the SMF, and carries the phone's packets from strongSwan to the UPF over S2b. strongSwan runs in a network namespace of its own: when a phone moves to LTE, its leftover IPsec rules would otherwise block the phone's LTE traffic.

@@ -46,15 +46,16 @@ Each profile lives in its own sealed slot, an **[ISD-P](../glossary.md#isd-p)**.
 ## The players
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Device
-        L[LPA] -- "ES10: APDUs" --> E[eUICC]
+        direction LR
+        L[LPA] <-- "ES10: APDUs" --> E[eUICC]
     end
-    L -- "ES9+: HTTPS" --> D[SM-DP+]
     L -- "ES11: HTTPS" --> S[SM-DS]
+    L -- "ES9+: HTTPS" --> D[SM-DP+]
+    E <-. "ES8+: end to end,<br>through the LPA" .-> D
     D -- "ES12" --> S
     O[Carrier] -- "ES2+" --> D
-    D -. "ES8+: end to end, through the LPA" .-> E
 ```
 
 | Part | Job |

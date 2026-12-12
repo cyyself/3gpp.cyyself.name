@@ -51,12 +51,9 @@ You don't need to open the cage: the base station's web interface turns the cell
 4. Turn Wi-Fi back on. The call moves back to Wi-Fi Calling.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    WiFi: On Wi-Fi Calling
-    LTE: On LTE, QCI 1 bearer
-    WiFi --> LTE: Wi-Fi off
-    LTE --> WiFi: Wi-Fi back on
+flowchart TD
+    W["On Wi-Fi Calling"] -- "Wi-Fi off" --> L["On LTE, QCI 1 bearer"]
+    L -- "Wi-Fi back on" --> W
 ```
 
 Each move shows in the SMF's log:

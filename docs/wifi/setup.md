@@ -7,11 +7,16 @@ The examples use a server at `192.168.1.10` and an OpenWrt router at `192.168.1.
 <!-- REVIEW: easyims Wi-Fi login has been tested only with a simulated RADIUS client; confirm with OpenWrt and a phone. -->
 
 ```mermaid
-flowchart LR
-    P[Phone] -- "1. joins with its SIM<br>WPA2/WPA3-Enterprise" --> AP["OpenWrt router<br>192.168.1.1"]
-    AP -- "2. RADIUS, UDP 1812" --> E["easyims<br>192.168.1.10"]
-    AP -. "3. DNS: the ePDG's name" .-> P
-    P -- "4. Wi-Fi Calling tunnel" --> E
+sequenceDiagram
+    participant P as Phone
+    participant R as OpenWrt router<br>192.168.1.1
+    participant E as easyims<br>192.168.1.10
+    P->>R: 1. Join, with the SIM (WPA-Enterprise)
+    R->>E: 2. RADIUS, UDP 1812: check this SIM
+    E-->>R: OK, and the phone's Wi-Fi key
+    P->>R: 3. DNS: where is the ePDG?
+    R-->>P: 192.168.1.10
+    P->>E: 4. Wi-Fi Calling tunnel
 ```
 
 ## 1. Make easyims a RADIUS server

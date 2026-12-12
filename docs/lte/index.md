@@ -19,11 +19,11 @@ flowchart TD
     MME --- HSS
     MME --- SGWC[SGW-C]
     SGWC --- SMF
-    SGWU ==> UPF
-    UPF ==> I((internet))
-    UPF ==> IMS[easyims IMS]
     SMF --- PCRF
+    SGWU ==> UPF
+    UPF ==> IMS[easyims IMS]
     PCRF --- IMS
+    UPF ==> I((internet))
 ```
 
 Each box in the figure is one program, or one device:

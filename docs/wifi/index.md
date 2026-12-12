@@ -10,18 +10,18 @@ The network is an ordinary **[WPA-Enterprise](../wiki/glossary.md#wpa2-enterpris
 sequenceDiagram
     participant P as Phone
     participant A as Access point
-    participant E as easyims (RADIUS)
-    participant H as SIMs (easyims, or the HSS)
+    participant E as easyims
+    participant H as SIM keys
     P->>A: Join "Carrier Lab"
     A->>P: Who are you?
-    P->>A: 6001010123456789@wlan.mnc001.mcc001.3gppnetwork.org
+    P->>A: 6001…@wlan.mnc001…
     A->>E: RADIUS: this phone wants in
-    E->>H: Give me a challenge for this SIM
-    H-->>E: Challenge and expected answer
-    E->>P: Prove you have the SIM's key (through the access point)
+    E->>H: A challenge for this SIM
+    H-->>E: Challenge, expected answer
+    E->>P: Prove you have the SIM's key
     P-->>E: Correct answer
-    E->>A: Let it in, and here is its Wi-Fi key
-    Note over P,A: Connected, encrypted with a key from the SIM check
+    E->>A: Let it in, with its Wi-Fi key
+    Note over P,E: Connected, encrypted with a key from the SIM check
 ```
 
 - **The access point** doesn't check SIMs. It passes the phone's messages to an authentication server, using **[RADIUS](../wiki/glossary.md#radius)**, and lets the phone in when the server says so.

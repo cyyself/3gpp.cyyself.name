@@ -3,7 +3,7 @@
 **Goal:** your test [eUICC](../wiki/glossary.md#euicc) holds an eSIM with your lab SIM's values, and the phone registers with it.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["easyims<br>the SIM's values"] --> B["freersp test page<br>makes the profile"]
     B --> C["Activation code<br>LPA:1$…"]
     C --> D["lpac or NekokoLPA2<br>downloads it"]

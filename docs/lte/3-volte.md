@@ -19,7 +19,7 @@ ims: 1001 registered
 A phone on LTE reaches easyims through the base station and Open5GS, on its `ims` connection:
 
 ```mermaid
-flowchart LR
+flowchart TD
     P["Phone on LTE"] -. radio .- E[eNodeB]
     E -- "GTP-U" --> SG[SGW-U]
     SG --> U[UPF]
