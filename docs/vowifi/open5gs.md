@@ -40,19 +40,19 @@ flowchart TD
 
 ## Set up the phones' networks
 
-Phones get their addresses from two networks, one per **[APN](../wiki/glossary.md#apn)**, the name of a data connection:
+Phones get their addresses from two networks, one per **[APN](../wiki/glossary.md#apn)**, the name of a data connection. The IPv6 networks come from your `PREFIX`; with the example `2001:db8:1`, they are:
 
 | APN | Addresses | For |
 |---|---|---|
-| `internet` | `10.45.0.0/16` and `PREFIX:100::/56` | Browsing, on LTE in Part 3. The server shares its own internet connection with it ([NAT](../wiki/glossary.md#nat)). |
-| `ims` | `PREFIX:200::/56` | Calls and texts, over Wi-Fi and LTE. It isn't connected to the internet: it's for reaching the [IMS](../wiki/glossary.md#ims). |
+| `internet` | `10.45.0.0/16` and `2001:db8:1:100::/56` | Browsing, on LTE in Part 3. The server shares its own internet connection with it ([NAT](../wiki/glossary.md#nat)). |
+| `ims` | `2001:db8:1:200::/56` | Calls and texts, over Wi-Fi and LTE. It isn't connected to the internet: it's for reaching the [IMS](../wiki/glossary.md#ims). |
 
 ```mermaid
 flowchart LR
     P[Phones] --> U[UPF]
-    U -- "internet APN" --> T1["ogstun<br>10.45.0.1, PREFIX:100::1"]
+    U -- "internet APN" --> T1["ogstun<br>10.45.0.1, 2001:db8:1:100::1"]
     T1 -- "NAT" --> I((internet))
-    U -- "ims APN" --> T2["ogstun2<br>PREFIX:200::1"]
+    U -- "ims APN" --> T2["ogstun2<br>2001:db8:1:200::1"]
     T2 --> E["easyims IMS<br>fd00:ea51:1e55::1"]
 ```
 

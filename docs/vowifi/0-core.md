@@ -30,8 +30,9 @@ cat > /etc/carrier-lab.env <<'EOF'
 # The server's own IPv4 address, from "ip -4 addr": not 127.0.0.1, and without the /24.
 # On a cloud server behind NAT, the private address, not the public one.
 SERVER_IP=192.168.1.10
-# The first 48 bits of a private IPv6 network, for the phones' addresses (with Open5GS)
-PREFIX=fd5e:ca11:1ab
+# The first 48 bits of a private IPv6 network, for the phones' addresses (with Open5GS).
+# 2001:db8:1 is the documentation prefix: put yours here.
+PREFIX=2001:db8:1
 EOF
 . /etc/carrier-lab.env
 ```
