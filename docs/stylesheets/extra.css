@@ -1,0 +1,19 @@
+/* Wider pages, so diagrams aren't scaled down into a narrow column */
+.md-grid { max-width: 1440px; }
+/* Mermaid diagrams: use the full width of the text column */
+.md-typeset .mermaid { text-align: center; }
+
+/* The iPhone Wi-Fi profile form */
+.wifi-profile { max-width: 32rem; margin: 1.5em 0; }
+.wifi-profile label { display: block; margin: .8em 0; font-weight: 600; }
+.wifi-profile label.wp-check { font-weight: normal; }
+.wifi-profile input[type=text], .wifi-profile select {
+  display: block; width: 100%; margin-top: .3em; padding: .45em .6em;
+  font: inherit; font-weight: normal; color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem;
+}
+.wifi-profile fieldset { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; margin: .8em 0; }
+.wifi-profile legend { font-weight: 600; padding: 0 .3em; }
+.wifi-profile .wp-error { color: var(--md-accent-fg-color); margin-left: .8em; }
+.wifi-profile button[disabled] { opacity: .5; cursor: not-allowed; }

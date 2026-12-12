@@ -1,0 +1,108 @@
+site_name: Carrier Lab
+site_url: https://3gpp.cyyself.name/
+repo_url: https://github.com/cyyself/3gpp.cyyself.name
+repo_name: cyyself/3gpp.cyyself.name
+edit_uri: edit/master/docs/
+site_description: Build your own cellular network, starting with an eSIM and Wi-Fi Calling.
+strict: true
+validation:
+  links:
+    anchors: warn
+
+theme:
+  name: material
+  language: en
+  features:
+    - content.action.edit      # a link on each page to its source on GitHub
+    - content.action.view
+    - navigation.tabs          # Parts and the Wiki as tabs in the title bar
+    - navigation.tabs.sticky   # keep them visible when scrolling
+    - navigation.footer
+    - navigation.sections
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.tilde
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed: {alternate_style: true}
+
+nav:
+  - Home: index.md
+  - Part 1 · Wi-Fi Calling:
+      - How it works: vowifi/index.md
+      - 0. Set up the server: vowifi/0-core.md
+      - "Optional: add Open5GS": vowifi/open5gs.md
+      - 1. Make an eSIM: vowifi/1-esim.md
+      - 2. Redirect the phone: vowifi/2-dns.md
+      - 3. Run easyims: vowifi/3-easyims.md
+      - 4. Call and text: vowifi/4-call.md
+      - If it doesn't work: vowifi/troubleshooting.md
+  - Part 2 · Wi-Fi with your SIM:
+      - How it works: wifi/index.md
+      - Set it up: wifi/setup.md
+      - iPhone Wi-Fi profile: wifi/profile.md
+  - Part 3 · LTE and VoLTE:
+      - How it works: lte/index.md
+      - 1. Set up the base station: lte/1-enb.md
+      - 2. Start the LTE core: lte/2-core.md
+      - 3. Call over LTE: lte/3-volte.md
+      - 4. Move between LTE and Wi-Fi: lte/4-handover.md
+      - If it doesn't work: lte/troubleshooting.md
+  - Part 4 · Your own eSIM:
+      - How it works: esim/index.md
+      - 1. Build an eUICC: esim/1-euicc.md
+      - 2. Download a profile: esim/2-profile.md
+      - 3. Run your own SM-DP+: esim/3-smdp.md
+  - Wiki:
+      - SIMs:
+          - How a network recognizes your SIM: wiki/sim/index.md
+          - Inside the card: wiki/sim/card.md
+          - How a phone talks to the card: wiki/sim/physical.md
+          - SIM checks from GSM to 5G: wiki/sim/generations.md
+      - Core network:
+          - From 4G to 5G: wiki/core/index.md
+          - LTE core (EPC): wiki/core/epc.md
+          - 5G core (5GC): wiki/core/5gc.md
+          - Links, encryption and roaming: wiki/core/links.md
+      - eSIM:
+          - What an eSIM is: wiki/esim/index.md
+          - Certificates and authentication: wiki/esim/trust.md
+          - Download and push: wiki/esim/download.md
+      - VoWiFi:
+          - What VoWiFi is: wiki/vowifi/index.md
+          - Handover with VoLTE: wiki/vowifi/handover.md
+          - Security: wiki/vowifi/security.md
+      - Glossary: wiki/glossary.md
