@@ -102,7 +102,7 @@ It must be the **only** DNS server. If there's another one, the phone may ask th
 
 === "Android"
 
-    Android can't set an IPv6 DNS server for one Wi-Fi network by itself. If you can change your router's settings, [answer the name on your router](#or-answer-the-name-on-your-router), below, instead: nothing else on the network changes.
+    Android can't set an IPv6 DNS server for one Wi-Fi network by itself: its Static IP settings only take IPv4 DNS addresses. If you can change your router's settings, [answer the name on your router](#or-answer-the-name-on-your-router), below, instead: nothing else on the network changes.
 
     Otherwise, change the router's DNS for everyone:
 
